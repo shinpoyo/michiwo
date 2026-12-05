@@ -3,6 +3,8 @@
 向かいから歩いてくる人に、**道を譲らせる**ゲーム。
 自分は一歩も引かず、奇妙な行動と駆け引きで、相手の方から道を空けてもらう。スマホのブラウザで遊べる 1 画面のゲームです。
 
+**遊ぶ：https://shinpoyo.com/michiwo/** （紹介ページ：https://shinpoyo.com/works/michiwo/ ）
+
 - 企画書：[docs/design.md](docs/design.md)
 - 今回のプロトタイプの仕様：[docs/prototype.md](docs/prototype.md)
 - 作業履歴：[docs/worklog.md](docs/worklog.md)
@@ -24,7 +26,10 @@ python3 -m http.server 8000
 # → ブラウザで http://localhost:8000/ を開く
 ```
 
-GitHub Pages で公開する場合は、リポジトリの Settings → Pages で、このブランチのルート（/）を公開元にすればそのまま動きます。
+## 公開のしかた
+
+shinpoyo.com では、個人サイトのリポジトリ（shinpoyo/shinpoyo.github.io）の `michiwo/` にファイルを置いて配信しています（このリポジトリの GitHub Pages は使っていません）。
+更新するときは、このリポジトリの `index.html`・`style.css`・`js/` を、サイト側の `michiwo/` に上書きします（`docs/` と `tools/` は置きません）。
 
 ## ファイル
 
