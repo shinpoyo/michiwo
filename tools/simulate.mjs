@@ -38,11 +38,13 @@ const special = {
   tough: { 'noise@8': P('noise@8'), 'skip@16': P('skip@16'), 'noise@3': P('noise@3'), 'dance@15': P('dance@15') },
   music: { 'sing@5': P('sing@5'), 'sing@4.5': P('sing@4.5'), 'dance@10 noise@5': P('dance@10 noise@5') },
   hurry: { 'arms@5.5': P('arms@5.5'), 'arms@4.5': P('arms@4.5'), 'arms@7': P('arms@7'), 'noise@9 arms@5.6': P('noise@9 arms@5.6'), 'noise@9 noise@6 dance@4': P('noise@9 noise@6 dance@4') },
+  dancer: { 'dance@5.5': P('dance@5.5'), 'dance@9': P('dance@9'), 'skip@7 dance@4.5': P('skip@7 dance@4.5') },
+  mimic: { 'skip@11 noise@9 dance@6': P('skip@11 noise@9 dance@6'), 'skip@12 skip@10 skip@8': P('skip@12 skip@10 skip@8') },
   phone: { 'noise@7 dance@4.5': P('noise@7 dance@4.5'), 'noise@5 dance@3': P('noise@5 dance@3'), 'sing@8 skip@5': P('sing@8 skip@5'), 'noise@8 noise@5': P('noise@8 noise@5') },
 };
 
 const only = process.argv[3];
-for (const type of ['timid', 'tough', 'music', 'hurry', 'phone']) {
+for (const type of ['timid', 'tough', 'music', 'hurry', 'phone', 'dancer', 'mimic']) {
   if (only && only !== type) continue;
   console.log(`\n== ${type}`);
   const plans = { ...common, ...special[type] };
