@@ -101,3 +101,8 @@
 
 - 2000 回分の並びを作り、毎回 7 種類が出ること・連続しないこと・1 人目が 5 種類に散らばることを確認
 - ブラウザで 10 人勝負を通し、いろいろな相手が出てエラーがないこと
+
+## 2026-12-06 GitHub Pages で自動公開する
+
+- 依頼：shinpoyo.com/michiwo/ が 404。リポ側の Pages を有効にしたことで、サイト本体のコピーより michiwo リポの Pages が優先されたが、まだ一度も公開されていなかった。
+- 変更：`.github/workflows/deploy-pages.yml` を追加。main に入るたびに `index.html`・`style.css`・`js/` を Pages に出す（ビルドなし。docs や tools は出さない）。mao と同じく Source は「GitHub Actions」。
