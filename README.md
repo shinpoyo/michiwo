@@ -31,8 +31,11 @@ python3 -m http.server 8000
 
 ## 公開のしかた
 
-shinpoyo.com では、個人サイトのリポジトリ（shinpoyo/shinpoyo.github.io）の `michiwo/` にファイルを置いて配信しています（このリポジトリの GitHub Pages は使っていません）。
-更新するときは、このリポジトリの `index.html`・`style.css`・`js/` を、サイト側の `michiwo/` に上書きします（`docs/` と `tools/` は置きません）。
+このリポジトリの `main` に入ると、GitHub Actions（`.github/workflows/deploy-pages.yml`）が `index.html`・`style.css`・`js/` を GitHub Pages に出し、**https://shinpoyo.com/michiwo/** に反映される（1〜2 分）。
+
+- このリポジトリの Pages は、個人サイト（shinpoyo/shinpoyo.github.io）の `michiwo/` フォルダより優先される。サイト側の `michiwo/` は使われていない
+- ゲームを直したら、このリポジトリの `main` に入れれば公開される。サイト側にコピーする必要はない
+- 紹介ページ（https://shinpoyo.com/works/michiwo/ ）の文章・画像は、これまでどおりサイト側のリポジトリで直す
 
 ## ファイル
 
