@@ -425,6 +425,8 @@ table.pts { width: 100%; margin: 2px 0 10px; border-collapse: collapse; font-siz
 .big b { font-family: var(--display); font-weight: 400; font-size: 48px; color: var(--blue); }
 #rBest { min-height: 1.4em; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn.share { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; background: #111; color: #fff; text-decoration: none; }
+.btn.share svg { width: 18px; height: 18px; flex: none; }
 #rList { list-style: none; margin: 12px 0 4px; padding: 0; display: grid; gap: 4px; text-align: left; }
 #rList li {
   display: grid;
