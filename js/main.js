@@ -278,6 +278,25 @@ function enterPlay(run) {
   measure();
 }
 
+// 結果を X にポストする文面（10 人分を 🟩 成功／🟥 失敗／⬜ 会えなかった で並べる）
+const SHARE_URL = 'https://shinpoyo.com/michiwo/';
+function shareUrl(r, newBest) {
+  const marks = Array.from({ length: r.count }, (_, i) => {
+    const h = r.history[i];
+    return !h ? '⬜' : h.result === 'success' ? '🟩' : '🟥';
+  }).join('');
+  const sub = r.lives > 0 ? `${r.count}人中 ${r.wins}人に道を譲らせた` : `${r.index}人目でプライドが尽きた…`;
+  const text = [
+    '「ゆずれ ～歩道の覇王に俺はなる～」10人勝負',
+    `称号「${r.rank().title}」 ${r.score.toLocaleString()}点${newBest ? '（ベスト更新！）' : ''}`,
+    sub,
+    marks,
+    '',
+    '#ゆずれ',
+  ].join('\n');
+  return `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SHARE_URL)}`;
+}
+
 function finishRun() {
   if (G.mode !== 'play') return;
   const r = G.run;
@@ -299,6 +318,7 @@ function finishRun() {
       return `<li class="${ok ? 'ok' : 'ng'}"><span class="n">${i + 1}</span><span>${TYPES[h.type].name}<span class="what">${what}</span></span><b>${ok ? '+' + h.points : '×'}</b></li>`;
     })
     .join('');
+  $('#shareBtn').href = shareUrl(r, newBest && r.score > 0);
   hud.hidden = true;
   actionsEl.hidden = true;
   hideCard();
