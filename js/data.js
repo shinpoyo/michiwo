@@ -225,6 +225,42 @@ export const FAIL_TEXT = {
   yield: '思わず道を譲ってしまった…',
 };
 
+// 難易度：pace は歩く速さの倍率、need はゆずり度の満タンの倍率
+export const LEVELS = {
+  easy: { id: 'easy', label: 'かんたん', pace: 0.85, need: 0.9, desc: 'ゆっくり来る' },
+  normal: { id: 'normal', label: 'ふつう', pace: 1, need: 1, desc: 'ふつうの速さ' },
+  hard: { id: 'hard', label: 'むずかしい', pace: 1.35, need: 1.1, desc: '速く来る。手ごわい' },
+};
+export const LEVEL_ORDER = ['easy', 'normal', 'hard'];
+
+// 遊び方
+export const MODES = {
+  ten: { id: 'ten', label: '10人勝負', desc: '10人に道を譲らせる。プライドは3つ' },
+  endless: { id: 'endless', label: 'エンドレス', desc: '1人ごとにどんどん速くなる。プライドが尽きるまで' },
+  crowd: { id: 'crowd', label: '100人行列', desc: '100人がずらっと並んで来る。まとめて避けさせろ' },
+};
+export const MODE_ORDER = ['ten', 'endless', 'crowd'];
+
+// エンドレス：1 人ごとに速くなる（上限あり）。ゆずり度も少しずつ増える
+export const ENDLESS = { paceStep: 0.05, paceMax: 3.0, needStep: 0.01, needMax: 1.2 };
+
+// 100人行列：range より近い人に行動が届く。gap は前後の人の間（m）
+export const CROWD = {
+  count: 100,
+  range: 12,
+  gap: [1.7, 2.5],
+  need: 0.85, // 1 人勝負よりゆずり度の満タンを少なく（まとめて避けさせやすく）
+  habitD: 8, // これより近くで見せた行動だけ「慣れ」に数える
+  toughBlock: 0.6, // 強気な人：ふざけたあと、無言の圧が戻るまでの時間（1 人勝負は 2 秒）
+  follow: 1.1, // 前の人とこれより近づくと、追いつかずに後ろで待つ
+  sway: 0.3, // 並びの左右のばらつき（後ろの人も見えるように）
+  group: 40, // まとめて避けさせたとき、2 人目から 1 人ごとに足す点
+  combo: 10, // 連続成功 1 回ごとに足す点
+  comboMax: 30,
+  // 並ぶ人の割合（強気な人は少なめ）
+  weights: { timid: 17, music: 15, hurry: 15, phone: 14, dancer: 15, mimic: 12, tough: 8 },
+};
+
 export const RANKS = [
   { min: 3000, title: '歩道の覇王' },
   { min: 2200, title: '道の主' },
@@ -233,3 +269,20 @@ export const RANKS = [
   { min: 0, title: 'ふつうの通行人' },
 ];
 export const RANK_OVER = { title: 'すぐ譲る人' };
+// エンドレス：道を譲らせた人数で決まる
+export const ENDLESS_RANKS = [
+  { min: 50, title: '歩道の覇王' },
+  { min: 30, title: '道の主' },
+  { min: 20, title: 'ゆずらない人' },
+  { min: 10, title: 'ちょっと頑固な人' },
+  { min: 0, title: 'ふつうの通行人' },
+];
+// 100人行列：道を譲らせた人数で決まる
+export const CROWD_RANKS = [
+  { min: 100, title: '歩道のモーセ' },
+  { min: 90, title: '人波を割る者' },
+  { min: 75, title: '行列の覇王' },
+  { min: 55, title: 'ゆずらない人' },
+  { min: 30, title: 'ちょっと頑固な人' },
+  { min: 0, title: 'もみくちゃの通行人' },
+];
