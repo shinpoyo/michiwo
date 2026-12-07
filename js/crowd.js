@@ -88,6 +88,7 @@ export class Crowd {
     this.act = { id, t: 0, dur: ACT[id].dur, seq: this.seq };
     for (const w of this.walkers) {
       if (!this.inRange(w)) continue;
+      if (w.T.silent && w.d > CROWD.toughNear) continue; // 強気な人は、目の前でやられないかぎり気にしない
       w.act = null;
       w.doAction(id);
     }

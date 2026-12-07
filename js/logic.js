@@ -134,7 +134,8 @@ export class Encounter {
         }
       }
       if (T.silent && !this.committed) {
-        if (!this.playerBusy && this.block <= 0) {
+        // 行列では、自分に届いた行動だけが圧を止める（遠くでほかの人に向けた行動は気にしない）
+        if (!(this.crowd ? this.act : this.playerBusy) && this.block <= 0) {
           const c = clamp((T.silent.far - this.d) / (T.silent.far - T.silent.near), 0, 1);
           this.pressure += T.silent.rate * (this.need / 100) * this.silentK * c * dt; // 難しくなっても、待てば同じ距離で効く
           if (this.pressure >= this.need) this.commit('silent');
