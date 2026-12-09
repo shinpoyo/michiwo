@@ -195,7 +195,7 @@ function onEvent(ev, e) {
       break;
     }
     case 'notice':
-      scene.say(e, pick(L.notice[ev.id]));
+      scene.say(e, pick(L.notice[ev.id] || L.notice.look)); // 行列では見た目の行動でも気づく
       scene.setExpr(e, 'surprised', 1.2);
       if (!crowd) scene.popText(e, '気づいた！', '#2f8fe0');
       se('notice');
