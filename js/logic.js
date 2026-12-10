@@ -134,7 +134,8 @@ export class Encounter {
         }
       }
       if (T.silent && !this.committed) {
-        if (!this.playerBusy && this.block <= 0) {
+        // 行列では、自分に届いた行動だけが圧を止める（遠くでほかの人に向けた行動は気にしない）
+        if (!(this.crowd ? this.act : this.playerBusy) && this.block <= 0) {
           const c = clamp((T.silent.far - this.d) / (T.silent.far - T.silent.near), 0, 1);
           this.pressure += T.silent.rate * (this.need / 100) * this.silentK * c * dt; // 難しくなっても、待てば同じ距離で効く
           if (this.pressure >= this.need) this.commit('silent');
@@ -244,13 +245,13 @@ export class Encounter {
     let m = T.mult[A.id];
     if (T.phone) {
       if (this.distracted) {
-        if (A.kind !== 'sound') {
+        if (A.kind !== 'sound' && !this.crowd) {
           if (first) this.emit('ignored', { id: A.id });
           return;
         }
         this.distracted = false;
         this.soundNotice = true;
-        a.noticeMult = T.phone.sound[A.id];
+        a.noticeMult = T.phone.sound[A.id] ?? CROWD.look; // 行列では、見た目の行動も目の端に入る
         if (first) this.emit('notice', { id: A.id });
       }
       if (a.noticeMult != null) m = a.noticeMult;
@@ -298,7 +299,7 @@ export class Encounter {
     this.trigger = trigger;
     this.triggerVariety = this.act ? this.act.variety : 0;
     this.groupSeq = A && this.act ? this.act.seq : null; // 行列：どの行動で避けると決めたか
-    this.commitT = this.react;
+    this.commitT = this.react * (this.crowd ? CROWD.react : 1);
     let mag = T.dodgeMag;
     if (A && A.startle && !T.silent) mag *= 1.45; // びっくりして大きく避ける
     if ((A && A.wide) || (this.act && ACT[this.act.id].wide)) mag = Math.max(mag, T.wideMag || 1.32);
@@ -308,6 +309,7 @@ export class Encounter {
 
   startDodge() {
     this.dodging = true;
+    if (this.crowd) this.dodgeSpeed *= CROWD.dodge;
     this.dodgeD = this.d;
     this.side = Math.abs(this.x) > 0.04 ? Math.sign(this.x) : this.rng() < 0.5 ? -1 : 1;
     this.tx = this.side * this.mag;
@@ -315,7 +317,7 @@ export class Encounter {
   }
 
   resolve() {
-    const clear = this.playerR + this.T.r;
+    const clear = (this.playerR + this.T.r) * (this.crowd ? CROWD.clear : 1);
     if (Math.abs(this.x) >= clear - 0.02) this.succeed();
     else this.fail(this.dodging && this.freezeT <= 0 && !this.distracted ? 'brush' : 'bump');
   }
