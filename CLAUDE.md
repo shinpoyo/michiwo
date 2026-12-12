@@ -11,9 +11,12 @@
 - セーブのキーは `michiwo.` で始まる
 
 ## 公開
-- `main` に入ると `.github/workflows/deploy-pages.yml` が `index.html` `style.css` `js/` を GitHub Pages に公開する（Pages の Source は GitHub Actions）
-- ファイルやフォルダを増やしたら、このワークフローのコピー対象にも足す
-- サイト側の `michiwo/` フォルダは古いコピーで、いまは使われていない
+- ゲームの元のコード・変更の履歴・作業履歴は、このリポジトリに置く。サイトのリポジトリ（`shinpoyo/shinpoyo.github.io`）には、書き出したファイルだけが置かれる
+- `main` に入ると `.github/workflows/deliver.yml` が、テスト → 書き出し → サイトの `michiwo/` にコミット、まで自動で行い、https://shinpoyo.com/michiwo/ に公開される（中身はサイト側の `deliver-game.yml`）。サイト側を手で直す必要はない
+- 書き出し方は直下の `game.json`（install・test・build・output・files・env）。ビルドはなく、`files` に書いたファイルとフォルダをそのまま置く。増やしたら `files` にも足す
+- プルリクエストでも同じワークフローがテストと書き出しを確かめる（サイトには届けない）
+- 手元での確かめ方：サイトのリポジトリを横に置き、`python3 ../shinpoyo.github.io/_tools/deliver_game.py . --test --no-place`
+- サイトに届けるには、このリポジトリの秘密の値 `SITE_DEPLOY_KEY`（サイトに書き込める鍵）が要る。ないときは、テストと書き出しだけして終わる
 
 ## shinpoyo の作品づくりの決まり（全リポジトリ共通）
 
